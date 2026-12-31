@@ -135,17 +135,11 @@ def update_ticket(new_ticket: Ticket):
 
     return new_ticket.serialize()
 
-@back_end.get("/get_all_pending_tickets_by_destination")
-def get_all_pending_tickets_by_destination(destination: Destination):
-    LOGGER.info(f"Handling \"get_all_pending_tickets_by_destination\" request for destination: {destination}")
-    pending_tickets = FILEMANAGER_ORDERS.get_all_pending_tickets_by_destination(destination)
-    return [ticket.serialize() for ticket in pending_tickets]
-
-@back_end.get("/get_all_completed_tickets_by_destination")
-def get_all_completed_tickets_by_destination(destination: Destination):
-    LOGGER.info(f"Handling \"get_all_completed_tickets_by_destination\" request for destination: {destination}")
-    completed_tickets = FILEMANAGER_ORDERS.get_all_completed_tickets_by_destination(destination)
-    return [ticket.serialize() for ticket in completed_tickets]
+@back_end.get("/get_all_tickets_by_destination_and_status")
+def get_all_tickets_by_destination_and_status(destination: Destination, status: Ticket_status):
+    LOGGER.info(f"Handling \"get_all_tickets_by_destination_and_status\" request for destination: {destination} and status: {status}")
+    tickets = FILEMANAGER_ORDERS.get_all_tickets_by_destination_and_status(destination, status)
+    return [ticket.serialize() for ticket in tickets]
 
 
 @back_end.post("/change_ticket_status_by_ids")

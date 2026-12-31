@@ -29,7 +29,7 @@ function renderTickets(order, tbodyEl) {
     // 1. ALWAYS render the "+ New Ticket" button as the top row
     const actionRow = document.createElement("tr");
     actionRow.innerHTML = `
-        <td colspan="4" style="padding: 0;">
+        <td colspan="5" style="padding: 0;">
             <button id="new-ticket_button" onclick="newTicket_button()" class="primary">
                 + New Ticket
             </button>
@@ -41,7 +41,7 @@ function renderTickets(order, tbodyEl) {
     if (!tickets || tickets.length === 0) {
         const emptyRow = document.createElement("tr");
         emptyRow.innerHTML = `
-            <td colspan="4" style="text-align: center; color: gray;">
+            <td colspan="5" style="text-align: center; color: gray;">
                 <em>No tickets yet.</em>
             </td>`;
         tbodyEl.appendChild(emptyRow);
@@ -72,11 +72,15 @@ function renderTickets(order, tbodyEl) {
         const timeString = new Date(ticket.time_at_creation).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
 
         row.innerHTML = `
+            <td>${ticket.ticket_id}</td>
             <td>${timeString}</td>
             <td>${ticket.last_editor}</td>
             <td>${ticket.destination}</td>
             <td>
-                <a href="/ticket_edit?order_id=${order.order_id}&ticket_id=${ticket.ticket_id}&destination=${ticket.destination}" class="secondary">Edit</a>
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="window.location.href='/ticket_view?order_id=${order.order_id}&ticket_id=${ticket.ticket_id}&destination=${ticket.destination}'" class="primary" style="margin-bottom: 0;">View</button>
+                    <button onclick="window.location.href='/ticket_edit?order_id=${order.order_id}&ticket_id=${ticket.ticket_id}&destination=${ticket.destination}'" class="primary" style="margin-bottom: 0;">Edit</button>
+                </div>
             </td>
         `;
         

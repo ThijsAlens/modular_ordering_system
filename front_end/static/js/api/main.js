@@ -1,1 +1,1 @@
-const BACKEND_URL = "http://172.20.10.8:8000";
+const BACKEND_URL = "http://192.168.0.128:8000";

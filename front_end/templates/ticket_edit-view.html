@@ -26,6 +26,7 @@
                     <div id="display-table-reference" style="text-align: right;">Loading...</div>
                 </div>
             </div>
+            <div><small><strong id="in_progress?" style="color: rgb(218, 141, 0); margin-top: 10px;"></strong></small></div>
             <div><small><strong id="completed?" style="color: rgb(218, 141, 0); margin-top: 10px;"></strong></small></div>
             
             <input type="hidden" id="hidden-order-id" value="{{order_id}}">
@@ -33,6 +34,7 @@
             <input type="hidden" id="hidden-destination" value="{{destination}}">
             <input type="hidden" id="hidden-username" value="{{username}}">
             <input type="hidden" id="hidden-role" value="{{role.lower()}}">
+            <input type="hidden" id="hidden-mode" value="{{mode.lower()}}">
 
             <h3>Items</h3>
 
@@ -41,7 +43,7 @@
                     <thead>
                         <tr>
                             <th scope="col">Product</th>
-                            <th scope="col">Amount</th>
+                            <th scope="col" id="qty-header-label">Amount</th>
                         </tr>
                     </thead>
                     <tbody id="tickets-table-body">
@@ -61,7 +63,7 @@
     <script src="{{ url_for('static', path='/js/api/menu.js') }}"></script>
     <script src="{{ url_for('static', path='/js/api/ticket.js') }}"></script>
     <script src="{{ url_for('static', path='/js/api/order.js') }}"></script>
-    <script src="{{ url_for('static', path='/js/ticket_edit.js') }}"></script>
+    <script src="{{ url_for('static', path='/js/ticket_edit-view.js') }}"></script>
 
 </body>
 </html>

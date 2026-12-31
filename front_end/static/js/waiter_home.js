@@ -50,8 +50,8 @@ async function createOrder_createButton() {
 
     try {
         const new_order = await createNewOrder(tableReference);
-        window.location.href = `/order_edit?order_id=${new_order.order_id}`;
         alert(`New order created with ID: ${new_order.order_id}`);
+        window.location.href = `/order_edit?order_id=${new_order.order_id}`;
     } catch (error) {
         messageEl.innerText = error.message || "Network error: Could not connect to the server.";
     }

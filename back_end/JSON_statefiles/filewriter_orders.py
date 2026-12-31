@@ -2,6 +2,7 @@
 
 from back_end.JSON_filewriter.JSON_filewriter import JSON_Filewriter
 from back_end.enums.destination import Destination
+from back_end.enums.ticket_status import Ticket_status
 from back_end.model.order import Order
 from back_end.model.ticket import Ticket
 
@@ -96,20 +97,11 @@ class Filewriter_orders(JSON_Filewriter):
                     pending_tickets.append(ticket)
         return pending_tickets
     
-    def get_all_pending_tickets_by_destination(self, destination: Destination) -> list[Ticket]:
+    def get_all_tickets_by_destination_and_status(self, destination: Destination, status: Ticket_status) -> list[Ticket]:
         orders: list[Order] = self.read_everything_from_file(Order)
-        pending_tickets: list[Ticket] = []
+        tickets: list[Ticket] = []
         for order in orders:
             for ticket in order.get_tickets():
-                if ticket.get_status() == "pending" and ticket.get_destination() == destination:
-                    pending_tickets.append(ticket)
-        return pending_tickets
-
-    def get_all_completed_tickets_by_destination(self, destination: Destination) -> list[Ticket]:
-        orders: list[Order] = self.read_everything_from_file(Order)
-        completed_tickets: list[Ticket] = []
-        for order in orders:
-            for ticket in order.get_tickets():
-                if ticket.get_status() == "completed" and ticket.get_destination() == destination:
-                    completed_tickets.append(ticket)
-        return completed_tickets
+                if ticket.get_status() == status and ticket.get_destination() == destination:
+                    tickets.append(ticket)
+        return tickets

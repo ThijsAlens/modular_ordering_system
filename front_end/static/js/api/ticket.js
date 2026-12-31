@@ -69,27 +69,14 @@ async function getTicketByIds(orderId, ticketId) {
     return await response.json();
 }
 
-async function getAllPendingTicketsByDestination(destination) {
-    const response = await fetch(`${BACKEND_URL}/get_all_pending_tickets_by_destination?destination=${destination}`, {
+async function getAllTicketsByDestinationAndStatus(destination, status) {
+    const response = await fetch(`${BACKEND_URL}/get_all_tickets_by_destination_and_status?destination=${destination}&status=${status}`, {
         method: "GET",
     });
 
     if (!response.ok) {
         const errorData = await response.json();
         throw new Error(errorData.detail || "Failed to fetch pending tickets.");
-    }
-
-    return await response.json();
-}
-
-async function getAllCompletedTicketsByDestination(destination) {
-    const response = await fetch(`${BACKEND_URL}/get_all_completed_tickets_by_destination?destination=${destination}`, {
-        method: "GET",
-    });
-
-    if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.detail || "Failed to fetch completed tickets.");
     }
 
     return await response.json();

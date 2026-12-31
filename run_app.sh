@@ -19,6 +19,7 @@ if [ -z "$VIRTUAL_ENV" ]; then
     fi
 fi
 
+
 # --- Check for development or production mode ---
 if [ "$1" == "dev" ]; then
     # -----------------

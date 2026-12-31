@@ -6,6 +6,7 @@ async function loadPage() {
     const tableRefEl = document.getElementById("display-table-reference");
     const tbodyEl = document.getElementById("tickets-table-body");
     const destination = document.getElementById("hidden-destination").value;
+    const mode = document.getElementById("hidden-mode").value;
 
     const ticketIdRaw = document.getElementById("hidden-ticket-id").value;
     const ticketId = (ticketIdRaw && ticketIdRaw !== "None") ? parseInt(ticketIdRaw) : null;
@@ -19,17 +20,75 @@ async function loadPage() {
         let existingTicket = null;
         if (ticketId !== null) {
             existingTicket = await getTicketByIds(orderId, ticketId);
-            document.getElementById("completed?").innerText = existingTicket.status === "completed" ? `This ticket is already completed, make sure to alert the ${destination} of your changes.` : "";
-
         }
 
-        renderMenu(loadedMenu, tbodyEl, existingTicket);
+        if (mode === "view") {
+            // Adjust UI for View Mode
+            document.getElementById("save-ticket_save-button").style.display = "none";
+            document.getElementById("discard-changes_button").innerText = "Back";
+            document.getElementById("qty-header-label").style.textAlign = "center";
+            
+            renderViewMode(existingTicket, tbodyEl);
+        } else {
+            // Edit Mode - Fetch menu and set up warnings
+            loadedMenu = await getMenuByDestination(destination);
+            
+            if (existingTicket) {
+                document.getElementById("in_progress?").innerText = existingTicket.status === "in_progress" ? `This ticket is already in progress, make sure to alert the ${destination} of your changes.` : "";
+                document.getElementById("completed?").innerText = existingTicket.status === "completed" ? `This ticket is already completed, make sure to alert the ${destination} of your changes.` : "";
+            }
+            
+            renderEditMode(loadedMenu, tbodyEl, existingTicket);
+        }
     } catch (error) {
         tbodyEl.innerHTML = `<tr><td colspan="2">An error occurred while loading... ${error.message}</td></tr>`;
     }
 }
 
-function renderMenu(menu, tbodyEl, existingTicket) {
+function renderViewMode(ticket, tbodyEl) {
+    tbodyEl.innerHTML = ""; 
+
+    if (!ticket || !ticket.items || ticket.items.length === 0) {
+        tbodyEl.innerHTML = `<tr><td colspan="2" style="text-align: center;">No items found on this ticket.</td></tr>`;
+        return;
+    }
+
+    const aggregatedItems = {};
+
+    ticket.items.forEach(item => {
+        const pid = item.product.product_id;
+        
+        if (!aggregatedItems[pid]) {
+            aggregatedItems[pid] = { name: item.product.name, qty: 0, comment: item.comment || "" };
+        }
+        
+        aggregatedItems[pid].qty += 1;
+        
+        if (item.comment && aggregatedItems[pid].comment.indexOf(item.comment) === -1) {
+            if (aggregatedItems[pid].comment !== "") aggregatedItems[pid].comment += " | ";
+            aggregatedItems[pid].comment += item.comment;
+        }
+    });
+
+    for (const [pid, data] of Object.entries(aggregatedItems)) {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td style="vertical-align: middle;">
+                <strong>${data.name}</strong>
+                ${data.comment ? `<br><small style="color: gray;"><em>${data.comment}</em></small>` : ''}
+            </td>
+            <td style="vertical-align: middle; text-align: center; font-weight: bold; font-size: 1.2rem;">${data.qty}</td>
+        `;
+        tbodyEl.appendChild(row);
+    }
+    
+    if (ticket.comment && ticket.comment.trim() !== "") {
+        document.getElementById("global-comment-text").innerText = ticket.comment;
+        document.getElementById("ticket-comment-display").style.display = "block";
+    }
+}
+
+function renderEditMode(menu, tbodyEl, existingTicket) {
     tbodyEl.innerHTML = ""; 
     
     if (!menu.products || menu.products.length === 0) {
@@ -104,19 +163,7 @@ function changeAmount(productId, change) {
 }
 
 async function discardChanges_button() {
-    const userRole = document.getElementById("hidden-role").value.toLowerCase();
-    const orderId = document.getElementById("hidden-order-id").value;
-    if (userRole === "kitchen") {
-        window.location.href = "/kitchen_home";
-    } else if (userRole === "bar") {
-        window.location.href = "/bar_home";
-    } else if (userRole === "dessert") {
-        window.location.href = "/dessert_home";
-    } else if (userRole === "checkout") {
-        window.location.href = "/checkout_home";
-    } else if (userRole === "waiter") {
-        window.location.href = `/order_edit?order_id=${orderId}`;
-    }
+    routeUserBack();
 }
 
 async function saveTicket_saveButton() {
@@ -167,22 +214,24 @@ async function saveTicket_saveButton() {
 
         const userRole = document.getElementById("hidden-role").value.toLowerCase();
         
-        if (userRole === "kitchen") {
-            window.location.href = "/kitchen_home";
-        } else if (userRole === "bar") {
-            window.location.href = "/bar_home";
-        } else if (userRole === "dessert") {
-            window.location.href = "/dessert_home";
-        } else if (userRole === "checkout") {
-            window.location.href = "/checkout_home";
-        } else if (userRole === "waiter") {
-            window.location.href = `/order_edit?order_id=${orderId}`;
-        }
+        routeUserBack();
 
     } catch (error) {
         alert("Error saving ticket: " + error.message);
         btnEl.disabled = false;
         btnEl.innerText = "Save ticket";
+    }
+}
+
+function routeUserBack() {
+    const userRole = document.getElementById("hidden-role").value.toLowerCase();
+    const orderId = document.getElementById("hidden-order-id").value;
+    if (userRole === "checkout") {
+        window.location.href = "/checkout_home";
+    } else if (userRole === "waiter") {
+        window.location.href = `/order_edit?order_id=${orderId}`;
+    } else {
+        window.location.href = `/station_home?role=${userRole}`;
     }
 }
 

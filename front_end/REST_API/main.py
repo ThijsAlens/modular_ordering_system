@@ -121,45 +121,41 @@ async def serve_waiter_home(request: Request):
 
 
 # --------------------------------- #
-#       Kitchen page handeling      #
-# --------------------------------- #
-@front_end.get("/kitchen_home", response_class=HTMLResponse)
-async def serve_kitchen_home(request: Request):
-    retrieved_cookies = retrieve_cookies(request)
-    if not retrieved_cookies:
-        return RedirectResponse(url="/register")
-    
-    username = retrieved_cookies["username"]
-    response = templates.TemplateResponse("kitchen_home.html", {"request": request, "username": username, "role": "kitchen"})
-    response.set_cookie(key="role", value="kitchen")
-    return response
-
-# --------------------------------- #
-#         Bar page handeling        #
+#       Station page handeling      #
 # --------------------------------- #
 @front_end.get("/bar_home", response_class=HTMLResponse)
 async def serve_bar_home(request: Request):
     retrieved_cookies = retrieve_cookies(request)
     if not retrieved_cookies:
         return RedirectResponse(url="/register")
-    
-    username = retrieved_cookies["username"]
-    response = templates.TemplateResponse("bar_home.html", {"request": request, "username": username, "role": "bar"})
-    response.set_cookie(key="role", value="bar")
-    return response
 
-# --------------------------------- #
-#       Dessert page handeling      #
-# --------------------------------- #
+    return RedirectResponse(url="/station_home?role=bar")
+
+@front_end.get("/kitchen_home", response_class=HTMLResponse)
+async def serve_kitchen_home(request: Request):
+    retrieved_cookies = retrieve_cookies(request)
+    if not retrieved_cookies:
+        return RedirectResponse(url="/register")
+
+    return RedirectResponse(url="/station_home?role=kitchen")
+
 @front_end.get("/dessert_home", response_class=HTMLResponse)
 async def serve_dessert_home(request: Request):
     retrieved_cookies = retrieve_cookies(request)
     if not retrieved_cookies:
         return RedirectResponse(url="/register")
+
+    return RedirectResponse(url="/station_home?role=dessert")
+
+@front_end.get("/station_home", response_class=HTMLResponse)
+async def serve_station_home(request: Request, role: str):
+    retrieved_cookies = retrieve_cookies(request)
+    if not retrieved_cookies:
+        return RedirectResponse(url="/register")
     
     username = retrieved_cookies["username"]
-    response = templates.TemplateResponse("dessert_home.html", {"request": request, "username": username, "role": "dessert"})
-    response.set_cookie(key="role", value="dessert")
+    response = templates.TemplateResponse("station_home.html", {"request": request, "username": username, "role": role})
+    response.set_cookie(key="role", value=role)
     return response
 
 # --------------------------------- #
@@ -220,4 +216,14 @@ async def serve_ticket_edit(request: Request, order_id: int, destination: str, t
     
     username = retrieved_cookies["username"]
     role = retrieved_cookies["role"]
-    return templates.TemplateResponse("ticket_edit.html", {"request": request, "username": username, "role": role, "order_id": order_id, "ticket_id": ticket_id, "destination": destination})
+    return templates.TemplateResponse("ticket_edit-view.html", {"request": request, "username": username, "role": role, "order_id": order_id, "ticket_id": ticket_id, "destination": destination, "mode": "edit"})
+
+@front_end.get("/ticket_view", response_class=HTMLResponse)
+async def serve_ticket_view(request: Request, order_id: int, destination: str, ticket_id: Optional[int] = None):
+    retrieved_cookies = retrieve_cookies(request)
+    if not retrieved_cookies:
+        return RedirectResponse(url="/register")
+    
+    username = retrieved_cookies["username"]
+    role = retrieved_cookies["role"]
+    return templates.TemplateResponse("ticket_edit-view.html", {"request": request, "username": username, "role": role, "order_id": order_id, "ticket_id": ticket_id, "destination": destination, "mode": "view"})
