@@ -1,1 +1,43 @@
-[]
+[
+    {
+        "order_id": 0,
+        "table_reference": "5",
+        "time_at_creation": "2027-01-01T13:38:04.938447",
+        "tickets": [
+            {
+                "ticket_id": 0,
+                "order_id": 0,
+                "status": "completed",
+                "destination": "kitchen",
+                "items": [
+                    {
+                        "product": {
+                            "product_id": 0,
+                            "name": "Mosselen natuur",
+                            "price": 28.0,
+                            "destination": "kitchen",
+                            "group": "no_group",
+                            "is_active": true
+                        },
+                        "comment": ""
+                    },
+                    {
+                        "product": {
+                            "product_id": 1,
+                            "name": "Kinderportie mosselen",
+                            "price": 16.0,
+                            "destination": "kitchen",
+                            "group": "no_group",
+                            "is_active": true
+                        },
+                        "comment": ""
+                    }
+                ],
+                "comment": "",
+                "time_at_creation": "2027-01-01T13:38:11.305844",
+                "last_editor": "Thijs"
+            }
+        ],
+        "status": "payed"
+    }
+]

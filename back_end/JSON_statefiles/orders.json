@@ -1,1 +1,54 @@
-[]
+[
+    {
+        "order_id": 1,
+        "table_reference": "4",
+        "time_at_creation": "2027-01-01T13:39:21.024598",
+        "tickets": [
+            {
+                "ticket_id": 1,
+                "order_id": 1,
+                "status": "completed",
+                "destination": "bar",
+                "items": [
+                    {
+                        "product": {
+                            "product_id": 5,
+                            "name": "Maes Pils",
+                            "price": 2.8,
+                            "destination": "bar",
+                            "group": "no_group",
+                            "is_active": true
+                        },
+                        "comment": ""
+                    },
+                    {
+                        "product": {
+                            "product_id": 5,
+                            "name": "Maes Pils",
+                            "price": 2.8,
+                            "destination": "bar",
+                            "group": "no_group",
+                            "is_active": true
+                        },
+                        "comment": ""
+                    },
+                    {
+                        "product": {
+                            "product_id": 6,
+                            "name": "Carlsberg 0.0%",
+                            "price": 2.8,
+                            "destination": "bar",
+                            "group": "no_group",
+                            "is_active": true
+                        },
+                        "comment": ""
+                    }
+                ],
+                "comment": "",
+                "time_at_creation": "2027-01-01T13:39:27.364108",
+                "last_editor": "Thijs"
+            }
+        ],
+        "status": "active"
+    }
+]

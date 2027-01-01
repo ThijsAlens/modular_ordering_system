@@ -125,6 +125,16 @@ function renderOrderDetails(order) {
         </figure>
     `;
 
+    // 4. Add a field to put in the customer's cash payment amount and calculate the change due
+    htmlContent += `
+        <div style="margin-top: 1rem; text-align: center;">
+            <label for="customer-cash">Customer Cash Payment (€):</label>
+            <input type="number" id="customer-cash" name="customer-cash" min="0" step="0.01" placeholder="Enter cash amount">
+            <button onclick="calculateChange(${grandTotal})" class="secondary">Calculate Change</button>
+            <div id="change-due" style="margin-top: 0.5rem; font-weight: bold;"></div>
+        </div>
+    `;
+
     // 4. Add a button to finalize the order
     htmlContent += `
         <div style="text-align: center; margin-top: 1rem;">
@@ -144,4 +154,15 @@ async function finalizeOrder(orderId) {
     } catch (error) {
         alert(`Error finalizing order: ${error.message}`);
     }
+}
+
+function calculateChange(grandTotal) {
+    const customerCash = parseFloat(document.getElementById("customer-cash").value);
+    if (isNaN(customerCash)) {
+        document.getElementById("change-due").innerText = "Please enter a valid cash amount.";
+        return;
+    }
+
+    const changeDue = customerCash - grandTotal;
+    document.getElementById("change-due").innerText = `Change due: €${changeDue.toFixed(2)}`;
 }

@@ -1,5 +1,3 @@
-
-
 import json
 from pathlib import Path
 from sys import path
@@ -24,7 +22,7 @@ class Filewriter_menu(JSON_Filewriter):
         Args:
             dir_path (Path): The path to the directory containing the JSON files with menu data.
         """
-        for file in dir_path.iterdir():
+        for file in dir_path.glob("*.json"):
             try:
                 json.loads(file.read_text())
             except (json.JSONDecodeError, IsADirectoryError):

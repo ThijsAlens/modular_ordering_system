@@ -17,7 +17,7 @@ if os.getenv("APP_ENV", "production") == "development":
     LOGGER.setLevel(logging.DEBUG)
 else:
     # clear log-file
-    with open("back_end/back_end.log", 'w'):
+    with open("front_end/front_end.log", 'w'):
         pass
     LOGGER.info("Running in production mode. Setting variables for production.")
     LOGGER.setLevel(logging.INFO)
